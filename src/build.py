@@ -43,6 +43,7 @@ CATEGORIES = [
     ("aaa", "Console & PC", "2017 — 2026"),
     ("personal", "Personal & indie", "2014 — 2019"),
     ("mobile", "Mobile", "2012 — 2016"),
+    ("tinkering", "Tinkering", "2026"),
 ]
 
 
