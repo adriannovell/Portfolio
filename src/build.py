@@ -30,7 +30,7 @@ SITE = {
     "name": "Adrian Novell",
     "role": "Game Designer",
     "email": "adriannovell@gmail.com",
-    "resume": "https://drive.google.com/file/d/1g_UFxfHdoSCRPR7BPRsdnXyXVPY47AYU/view?usp=sharing",
+    "resume": "https://drive.google.com/file/d/1aG781sZl4X_sCkelc_VHQRGSups3K2uQ/view",
     "links": [
         ("LinkedIn", "https://www.linkedin.com/in/adrian-novell/"),
         ("Bluesky", "https://bsky.app/profile/adriannovell.bsky.social"),
