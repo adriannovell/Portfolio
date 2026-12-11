@@ -88,7 +88,15 @@ def fig_block(src, caption, prefix):
             f'<code>{src}</code></div>{cap}</figure>')
 
 
+def vid_block(src, loop, caption, prefix):
+    cap = f'<figcaption>{caption}</figcaption>' if caption else ""
+    attrs = "autoplay muted loop playsinline" if loop else "controls playsinline preload=metadata"
+    return f'<figure class="media"><video {attrs} src="{prefix}{src}"></video>{cap}</figure>'
+
+
 def expand(body, prefix):
+    body = re.sub(r'<vid src="([^"]+)"( loop)?(?: caption="([^"]*)")?>',
+                  lambda m: vid_block(m.group(1), m.group(2), m.group(3), prefix), body)
     body = re.sub(r'<yt id="([^"]+)"(?: caption="([^"]*)")?>',
                   lambda m: yt_block(m.group(1), m.group(2), prefix), body)
     body = re.sub(r'<fig src="([^"]+)"(?: caption="([^"]*)")?>',
@@ -151,6 +159,7 @@ def page(title, body, prefix="", active="", desc="", cls=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="{prefix}favicon.png">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <script src="{prefix}assets/site.js" defer></script>
 </head>

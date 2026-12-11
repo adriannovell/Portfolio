@@ -211,7 +211,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .callout p { margin: 0; }
 .media { margin: 32px 0; }
 .prose .media { margin-left: 0; margin-right: 0; }
-.media img { width: 100%; height: auto; background: var(--bg-2); }
+.media img, .media video { width: 100%; height: auto; background: var(--bg-2); display: block; }
 .media figcaption { margin-top: 10px; font: 400 13px/1.5 var(--mono); color: var(--muted); }
 .media.wide { width: min(100vw - 2 * var(--pad), 1100px); }
 .missing-box {
