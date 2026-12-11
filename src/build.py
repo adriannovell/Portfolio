@@ -49,9 +49,15 @@ REDIRECTS = {
 
 CATEGORIES = [
     ("aaa", "Console & PC", "2017 — 2026"),
-    ("personal", "Personal & indie", "2014 — 2019"),
     ("mobile", "Mobile", "2012 — 2016"),
+    ("personal", "Personal & indie", "2014 — 2019"),
     ("tinkering", "Tinkering", "2026"),
+]
+
+# Bands on the home page: (title, note, category keys)
+TIERS = [
+    ("Professional", "Studio roles · 2012 — 2026", ("aaa", "mobile")),
+    ("Personal & independent", "My own games and hardware · 2014 — 2026", ("personal", "tinkering")),
 ]
 
 
@@ -263,10 +269,14 @@ def build():
     # Home
     home = pages["home"]
     sections = ""
-    for key, label, years in CATEGORIES:
-        cards = "".join(card(p, "") for p in projects if p.get("category") == key)
-        sections += f'''<section class="work-group">
-  <div class="group-head"><h2>{label}</h2><span class="label">{years}</span></div>
+    cats = {k: (label, years) for k, label, years in CATEGORIES}
+    for n, (tier, note, keys) in enumerate(TIERS, 1):
+        sections += f'''<div class="tier-head"><span class="tier-num">0{n}</span><h2>{tier}</h2><span class="label">{note}</span></div>'''
+        for key in keys:
+            label, years = cats[key]
+            cards = "".join(card(p, "") for p in projects if p.get("category") == key)
+            sections += f'''<section class="work-group">
+  <div class="group-head"><h3>{label}</h3><span class="label">{years}</span></div>
   <div class="grid grid-{key}">{cards}</div>
 </section>'''
     hero_video = ""
