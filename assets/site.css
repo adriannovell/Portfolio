@@ -296,3 +296,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .section-head + .tier-head { margin-top: 0; }
 .split > div, .cfp div { min-width: 0; }
 @media (max-width: 480px) { .cfp strong { font-size: 17px; } .cfp div { padding: 14px 10px; } }
+
+/* Consulting band on the home page */
+.consult { background: var(--bg-2); border-top: 1px solid var(--line); }
+.consult .split { align-items: start; }
+.consult h2 { margin: 10px 0 18px; }
+.services { list-style: none; counter-reset: svc; padding: 0; margin: 28px 0 32px; border-top: 1px solid var(--line); }
+.services li { counter-increment: svc; display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.services li::before { content: "0" counter(svc); grid-row: span 2; font: 600 13px/1.6 var(--mono); color: var(--accent); }
+.services strong { font-weight: 700; font-size: 18px; color: var(--text); }
+.services span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.consult-img { display: block; aspect-ratio: 16/9; overflow: hidden; margin-bottom: 24px; }
+.consult-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .6s var(--ease), filter .4s; }
+.consult-img:hover img { transform: scale(1.03); filter: none; }
+.consult .list-links span strong { font-weight: 700; color: var(--text); }
+.consult .list-links a > span:first-child { color: var(--muted); }
