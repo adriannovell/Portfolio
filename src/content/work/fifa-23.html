@@ -1,0 +1,47 @@
+---
+title: FIFA 23
+summary: Owned Shooting and Set Pieces. Designed the Power Shot and rebuilt free kicks around a fully deterministic system.
+role: Feature owner, Shooting & Set Pieces
+studio: EA SPORTS, Vancouver
+years: 2022
+platform: Console & PC
+category: aaa
+order: 4
+cover: images/fifa-23/cover.png
+youtube: xu0jf2LwafY
+---
+<p>For FIFA 23 I owned <strong>Shooting</strong> and <strong>Set Pieces</strong>. My two biggest contributions were the <strong>Power Shot</strong>, a brand-new shot type, and a <strong>complete redesign of free kicks</strong> and set pieces in general.</p>
+<yt id="xu0jf2LwafY" caption="Official FIFA 23 gameplay deep dive (EA SPORTS)">
+<h2>Power Shot</h2>
+<p>Scoring from distance is one of the most rewarding things in real football. How do you balance that in a game, with enough skill required that it's not frustrating, impossible or overpowered? I designed a shot that is:</p>
+<ul>
+<li><strong>Super powerful (the reward).</strong> The speeds and trajectories I wanted meant rethinking parts of our physics systems.</li>
+<li><strong>Almost manual (cost: motor skill).</strong> Aiming is key. That's a big deal in a game where every other shot is heavily assisted.</li>
+<li><strong>Slow to build up (cost: football IQ).</strong> A long wind-up means you have to read the game and find the space. It also gave us a simple balance knob: strong but slow. Framing it as frame data (startup, active, recovery) turned out to be a concept other areas of the game adopted too.</li>
+</ul>
+<yt id="_zXkNOo-yPA" caption="Power Shots in action">
+<h3>From zero to launch</h3>
+<ul>
+<li>Came up with the idea and wrote a high-concept document to pitch it to designers and executives.</li>
+<li>Wrote the feature brief: technical specs and dozens of real-life references for engineers and animators.</li>
+<li>Co-designed and co-directed the motion-capture session. We went theatrical and over the top so the animations matched the trajectories we wanted in game.</li>
+<li>Prioritized prototype work and coordinated technical planning with locomotion and other base systems.</li>
+<li><strong>Micro balance:</strong> asked for tunable graphs for every relevant parameter (ball speed vs. attribute, spin, aim assist, time to contact, error distribution and more).</li>
+<li><strong>Macro balance:</strong> regular playtests and design reviews with Goalkeeping, Positioning and Defending.</li>
+<li><strong>Game feel:</strong> a slight camera zoom-in to sell the power and signal a special moment.</li>
+</ul>
+<div class="two-up">
+<fig src="images/fifa-23/mocap.png" caption="A public Capture Lab image (I can't share internal ones)">
+<fig src="images/fifa-23/tuning-graphs.png" caption="Tuning graphs for micro balance">
+</div>
+<fig src="images/fifa-23/camera-zoom.gif" caption="The camera zoom-in that sells the power">
+<blockquote>Finding: because the shot takes so long to wind up, aiming was easier than expected. That extra second to adjust made a huge difference, and we used the learning elsewhere in the game.</blockquote>
+<h2>Set pieces redesign</h2>
+<p>In earlier FIFA games you aimed a reticle at the goal, then error was applied and the ball often went somewhere else. Intuitive, but random, and it didn't meet player expectations.</p>
+<fig src="images/fifa-23/old-freekick.png" caption="The previous system: the reticle beside the goal shows the player's aim">
+<p><strong>Design goal:</strong> keep it as intuitive, but make it as deterministic as possible.</p>
+<p><strong>The idea:</strong> instead of aiming at the net (where you want the ball to go), you aim at the ball (where you want to strike it). Where you place the reticle sets ball speed, sidespin, topspin and height.</p>
+<fig src="images/fifa-23/new-freekick-diagram.png" caption="Place the reticle to one side to add spin the other way; place it underneath to add height">
+<p><strong>Zero randomness.</strong> Same input, same result, every time. That was controversial internally, so we tuned it to be very sensitive: repeating a result is hard, but possible once you master it.</p>
+<p><strong>UX/UI.</strong> I worked with partner teams and ran user research tests to reach a minimal spatial UI that's informative without clutter. It kept evolving in later titles.</p>
+<fig src="images/fifa-23/new-freekick.png" caption="The shipped free kick UI">
