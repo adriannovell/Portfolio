@@ -39,6 +39,14 @@ SITE = {
     ],
 }
 
+REDIRECTS = {
+    "fifa-22": "competitive",
+    "fifa-23": "power-shot",
+    "eafc-24": "precision-shooting",
+    "eafc-25": "error",
+    "eafc-26-27": "lead",
+}
+
 CATEGORIES = [
     ("aaa", "Console & PC", "2017 — 2026"),
     ("personal", "Personal & indie", "2014 — 2019"),
@@ -229,6 +237,17 @@ def build():
 </article>'''
         (out / f"{p['slug']}.html").write_text(
             page(p["title"], body, "../", "work", p.get("summary", ""), "page-case"), encoding="utf-8")
+
+    # Old per-edition EA pages now live as sections of one page
+    for old, anchor in REDIRECTS.items():
+        target = f"ea-sports-fc.html#{anchor}"
+        (out / f"{old}.html").write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://adriannovell.com/work/ea-sports-fc.html">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}")</script></head>
+<body><a href="{target}">This page moved here.</a></body></html>
+''', encoding="utf-8")
 
     # Standalone pages (method, talks, consulting)
     for slug in ("method", "talks", "consulting"):
