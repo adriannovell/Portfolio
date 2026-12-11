@@ -50,7 +50,7 @@ REDIRECTS = {
 CATEGORIES = [
     ("aaa", "Console & PC", "2017 — 2026"),
     ("mobile", "Mobile", "2012 — 2016"),
-    ("personal", "Personal & indie", "2014 — 2019"),
+    ("personal", "Games", "2014 — 2019"),
     ("tinkering", "Tinkering", "2026"),
 ]
 
