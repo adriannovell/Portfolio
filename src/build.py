@@ -56,8 +56,8 @@ CATEGORIES = [
 
 # Bands on the home page: (title, note, category keys)
 TIERS = [
-    ("Professional", "Studio roles · 2012 — 2026", ("aaa", "mobile")),
-    ("Personal & independent", "My own games and hardware · 2014 — 2026", ("personal", "tinkering")),
+    ("Professional Experience", "Studio roles · 2012 — 2026", ("aaa", "mobile")),
+    ("Personal & Independent Work", "My own games and hardware · 2014 — 2026", ("personal", "tinkering")),
 ]
 
 
