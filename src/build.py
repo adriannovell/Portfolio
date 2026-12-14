@@ -284,7 +284,25 @@ def build():
         poster = ' poster="media/hero.jpg"' if asset_exists("media/hero.jpg") else ""
         hero_video = f'<video class="hero-video" autoplay muted loop playsinline{poster}><source src="media/hero.mp4" type="video/mp4"></video>'
     body = expand(home["body"], "").replace("{{HERO_VIDEO}}", hero_video).replace("{{WORK}}", sections)
-    (ROOT / "index.html").write_text(page("", body, "", "", "", "page-home"), encoding="utf-8")
+    home_html = page("", body, "", "", "", "page-home")
+    (ROOT / "index.html").write_text(home_html, encoding="utf-8")
+
+    # Intro prototype on a hidden test page (always plays; live version will play once per visit)
+    intro_head = """<meta name="robots" content="noindex">
+<script>(function(){var d=document.documentElement,q=location.search.indexOf('once')>-1,seen=false;try{seen=q&&sessionStorage.getItem('an-intro')}catch(e){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')})()</script>
+"""
+    intro_markup = """<div id="intro" aria-hidden="true"><div class="intro-stage">
+<svg class="intro-mark" viewBox="0 0 110 72"><g>
+<path class="st" pathLength="1" d="M14 58 L30 14"/><path class="st" pathLength="1" d="M46 58 L30 14"/>
+<path class="st" pathLength="1" d="M20 42 L40 42"/><path class="st" pathLength="1" d="M60 58 L60 14"/>
+<path class="st" pathLength="1" d="M60 14 L96 58"/><path class="st" pathLength="1" d="M96 58 L96 14"/>
+<path class="fr" pathLength="1" d="M4 4 H106 V68 H4 Z"/></g></svg>
+<span class="intro-name">Adrian Novell</span></div></div>
+"""
+    test = home_html.replace("<head>", "<head>\n" + intro_head, 1)
+    test = test.replace('<a class="skip"', intro_markup + '<a class="skip"', 1)
+    test = test.replace("</body>", '<script src="assets/intro.js"></script>\n</body>', 1)
+    (ROOT / "intro-test.html").write_text(test, encoding="utf-8")
 
     missing = sorted(set(re.findall(r'<code>(images/[^<]+)</code>',
                                     "".join(f.read_text() for f in ROOT.glob("**/*.html")
