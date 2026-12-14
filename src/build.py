@@ -296,8 +296,7 @@ def build():
 <path class="st" pathLength="1" d="M15 58 L30 14"/><path class="st" pathLength="1" d="M45 58 L30 14"/>
 <path class="st" pathLength="1" d="M20.5 42 L39.5 42"/><path class="st" pathLength="1" d="M60 58 L60 14"/>
 <path class="st" pathLength="1" d="M60 14 L95 58"/><path class="st" pathLength="1" d="M95 58 L95 14"/></g>
-<path class="fr" pathLength="1" d="M5.5 4 H104.5 V68 H5.5 Z"/></svg>
-<span class="intro-name">Adrian Novell</span></div></div>
+<path class="fr" pathLength="1" d="M5.5 4 H104.5 V68 H5.5 Z"/></svg></div></div>
 """
     test = home_html.replace("<head>", "<head>\n" + intro_head, 1)
     test = test.replace('<a class="skip"', intro_markup + '<a class="skip"', 1)

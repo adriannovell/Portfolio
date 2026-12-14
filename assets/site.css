@@ -341,7 +341,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .intro-name { font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .28em; color: var(--text); opacity: 0; }
 .intro .site-header .brand-mark { opacity: 0; }
 .intro .hero .wrap > * { opacity: 0; transform: translateY(14px); }
-.intro-out .site-header .brand-mark { opacity: 1; transition: opacity .2s .45s; }
+.intro-out .site-header .brand-mark { opacity: 1; transition: opacity .35s .55s; }
 .intro-out .hero .wrap > * { opacity: 1; transform: none; transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
 .intro-out .hero .wrap > *:nth-child(2) { transition-delay: .08s; }
 .intro-out .hero .wrap > *:nth-child(3) { transition-delay: .16s; }
