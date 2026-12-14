@@ -147,12 +147,10 @@ def footer(prefix):
     links = "".join(f'<li><a href="{u}" rel="me noopener" target="_blank">{n}</a></li>'
                     for n, u in SITE["links"])
     return f'''<footer class="site-footer" id="contact">
-  <div class="wrap">
-    <p class="label">Contact</p>
-    <h2 class="footer-cta">Let's make something<br>that feels right.</h2>
-    <p><a class="big-link" href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+  <div class="wrap footer-row">
+    <p class="footer-line">Let's make something together <span aria-hidden="true">·</span> <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
     <ul class="social">{links}<li><a href="{SITE["resume"]}" target="_blank" rel="noopener">Resume (PDF)</a></li></ul>
-    <p class="fine">© 2026 Adrian Novell · Vancouver, Canada</p>
+    <p class="fine">© 2026 Adrian Novell · Vancouver</p>
   </div>
 </footer>'''
 
