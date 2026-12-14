@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var d=document.documentElement,q=true,seen=false;try{seen=q&&sessionStorage.getItem('an-intro')}catch(e){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')})()</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adrian Novell · Game Designer</title>
@@ -16,6 +18,12 @@
 <script src="assets/site.js" defer></script>
 </head>
 <body class="page-home">
+<div id="intro" aria-hidden="true"><div class="intro-stage">
+<svg class="intro-mark" viewBox="0 0 110 72"><g class="lt">
+<path class="st" pathLength="1" d="M15 58 L30 14"/><path class="st" pathLength="1" d="M45 58 L30 14"/>
+<path class="st" pathLength="1" d="M20.5 42 L39.5 42"/><path class="st" pathLength="1" d="M60 58 L60 14"/>
+<path class="st" pathLength="1" d="M60 14 L95 58"/><path class="st" pathLength="1" d="M95 58 L95 14"/></g>
+<path class="fr" pathLength="1" d="M5.5 4 H104.5 V68 H5.5 Z"/></svg></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="index.html"><span class="brand-mark">AN</span><span class="brand-name">Adrian Novell</span></a>
@@ -207,5 +215,6 @@
     <p class="fine">© 2026 Adrian Novell · Vancouver</p>
   </div>
 </footer>
+<script src="assets/intro.js"></script>
 </body>
 </html>

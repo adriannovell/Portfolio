@@ -283,7 +283,6 @@ def build():
         hero_video = f'<video class="hero-video" autoplay muted loop playsinline{poster}><source src="media/hero.mp4" type="video/mp4"></video>'
     body = expand(home["body"], "").replace("{{HERO_VIDEO}}", hero_video).replace("{{WORK}}", sections)
     home_html = page("", body, "", "", "", "page-home")
-    (ROOT / "index.html").write_text(home_html, encoding="utf-8")
 
     # Intro prototype on a hidden test page (always plays; live version will play once per visit)
     intro_head = """<meta name="robots" content="noindex">
@@ -296,10 +295,15 @@ def build():
 <path class="st" pathLength="1" d="M60 14 L95 58"/><path class="st" pathLength="1" d="M95 58 L95 14"/></g>
 <path class="fr" pathLength="1" d="M5.5 4 H104.5 V68 H5.5 Z"/></svg></div></div>
 """
-    test = home_html.replace("<head>", "<head>\n" + intro_head, 1)
-    test = test.replace('<a class="skip"', intro_markup + '<a class="skip"', 1)
-    test = test.replace("</body>", '<script src="assets/intro.js"></script>\n</body>', 1)
-    (ROOT / "intro-test.html").write_text(test, encoding="utf-8")
+    def with_intro(h, head):
+        h = h.replace("<head>", "<head>\n" + head, 1)
+        h = h.replace('<a class="skip"', intro_markup + '<a class="skip"', 1)
+        return h.replace("</body>", '<script src="assets/intro.js"></script>\n</body>', 1)
+    # Live home: plays once per visit
+    live_head = intro_head.replace('<meta name="robots" content="noindex">\n', "").replace("q=location.search.indexOf('once')>-1", "q=true")
+    (ROOT / "index.html").write_text(with_intro(home_html, live_head), encoding="utf-8")
+    # Test page: always plays
+    (ROOT / "intro-test.html").write_text(with_intro(home_html, intro_head), encoding="utf-8")
 
     missing = sorted(set(re.findall(r'<code>(images/[^<]+)</code>',
                                     "".join(f.read_text() for f in ROOT.glob("**/*.html")
