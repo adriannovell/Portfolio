@@ -358,3 +358,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .about p:not(.label) { color: var(--muted); font-size: 18px; }
 .about .hero-actions { margin-top: 28px; }
 @media (max-width: 860px) { .about-inner { grid-template-columns: 1fr; } }
+.about .about-method { color: var(--text); }
+.about-method a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.about-method a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#method { scroll-margin-top: 60px; }
