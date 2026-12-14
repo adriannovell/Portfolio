@@ -282,7 +282,8 @@ def build():
     hero_video = ""
     if asset_exists("media/hero.mp4"):
         poster = ' poster="media/hero.jpg"' if asset_exists("media/hero.jpg") else ""
-        hero_video = f'<video class="hero-video" autoplay muted loop playsinline{poster}><source src="media/hero.mp4" type="video/mp4"></video>'
+        webm = '<source src="media/hero.webm" type="video/webm">' if asset_exists("media/hero.webm") else ""
+        hero_video = f'<video class="hero-video" autoplay muted loop playsinline preload="auto"{poster} aria-hidden="true"><source src="media/hero.mp4" type="video/mp4">{webm}</video>'
     body = expand(home["body"], "").replace("{{HERO_VIDEO}}", hero_video).replace("{{WORK}}", sections)
     home_html = page("", body, "", "", "", "page-home")
 
