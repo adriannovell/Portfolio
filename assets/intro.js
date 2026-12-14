@@ -21,8 +21,7 @@
   });
   // 2. Frame draws around them
   anim(frame, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 620, delay: 640, easing: 'cubic-bezier(.45,0,.2,1)' });
-  // 3. Strokes thicken to the logo weight, name appears
-  anim(mark, [{ strokeWidth: 1.2 }, { strokeWidth: 5 }], { duration: 380, delay: 1180 });
+  // 3. Name appears (lines stay thin)
   anim(name, [{ opacity: 0, letterSpacing: '.5em' }, { opacity: 1, letterSpacing: '.28em' }], { duration: 520, delay: 1150, easing: 'ease-out' });
 
   var t = setTimeout(finish, 1900);
@@ -32,13 +31,21 @@
     if (fast) running.forEach(function (a) { a.finish(); });
     try { sessionStorage.setItem('an-intro', '1'); } catch (e) {}
     var d = fast ? 260 : 620;
-    var from = mark.getBoundingClientRect();
+    var from = frame.getBoundingClientRect();
     var to = target ? target.getBoundingClientRect() : null;
     if (to && to.width) {
+      var bw = parseFloat(getComputedStyle(target).borderTopWidth) || 1;
+      var ppu = mark.getBoundingClientRect().width / 110;         // px per SVG unit
       var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
       var dy = (to.top + to.height / 2) - (from.top + from.height / 2);
-      var sc = to.height / from.height;
-      anim(mark, [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }], { duration: d, easing: 'cubic-bezier(.7,0,.2,1)' });
+      var sc = (to.height - bw) / from.height;                    // land frame on the nav border
+      var ease = 'cubic-bezier(.7,0,.2,1)';
+      anim(mark, [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }], { duration: d, easing: ease });
+      // keep perceived line weight steady: frame lands at the nav border width, letters near the nav letter weight
+      anim(frame, [{ strokeWidth: 1.2 }, { strokeWidth: bw / sc / ppu }], { duration: d, easing: ease });
+      // letters shrink toward the nav logo's smaller, wider letterforms before the crossfade
+      var ls = 0.6;
+      anim(ov.querySelector('.lt'), [{ transform: 'scale(1)', strokeWidth: 1.2 }, { transform: 'scale(' + ls + ')', strokeWidth: 2.6 / sc / ppu / ls }], { duration: d, easing: ease });
     }
     anim(name, [{ opacity: 1 }, { opacity: 0 }], { duration: d * .5, easing: 'ease-in' });
     anim(ov, [{ backgroundColor: getComputedStyle(ov).backgroundColor }, { backgroundColor: 'rgba(12,12,14,0)' }], { duration: d, delay: d * .35 });

@@ -292,11 +292,11 @@ def build():
 <script>(function(){var d=document.documentElement,q=location.search.indexOf('once')>-1,seen=false;try{seen=q&&sessionStorage.getItem('an-intro')}catch(e){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')})()</script>
 """
     intro_markup = """<div id="intro" aria-hidden="true"><div class="intro-stage">
-<svg class="intro-mark" viewBox="0 0 110 72"><g>
-<path class="st" pathLength="1" d="M14 58 L30 14"/><path class="st" pathLength="1" d="M46 58 L30 14"/>
-<path class="st" pathLength="1" d="M20 42 L40 42"/><path class="st" pathLength="1" d="M60 58 L60 14"/>
-<path class="st" pathLength="1" d="M60 14 L96 58"/><path class="st" pathLength="1" d="M96 58 L96 14"/>
-<path class="fr" pathLength="1" d="M4 4 H106 V68 H4 Z"/></g></svg>
+<svg class="intro-mark" viewBox="0 0 110 72"><g class="lt">
+<path class="st" pathLength="1" d="M15 58 L30 14"/><path class="st" pathLength="1" d="M45 58 L30 14"/>
+<path class="st" pathLength="1" d="M20.5 42 L39.5 42"/><path class="st" pathLength="1" d="M60 58 L60 14"/>
+<path class="st" pathLength="1" d="M60 14 L95 58"/><path class="st" pathLength="1" d="M95 58 L95 14"/></g>
+<path class="fr" pathLength="1" d="M5.5 4 H104.5 V68 H5.5 Z"/></svg>
 <span class="intro-name">Adrian Novell</span></div></div>
 """
     test = home_html.replace("<head>", "<head>\n" + intro_head, 1)

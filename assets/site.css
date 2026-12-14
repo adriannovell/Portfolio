@@ -335,7 +335,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .intro #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--bg); }
 .intro body { overflow: hidden; }
 .intro-stage { display: flex; flex-direction: column; align-items: center; gap: 26px; }
-.intro-mark { width: clamp(140px, 22vw, 220px); height: auto; overflow: visible; fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: square; stroke-linejoin: miter; transform-origin: center; }
+.intro-mark { width: clamp(140px, 22vw, 220px); height: auto; overflow: visible; fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transform-origin: center; }
+.intro-mark .lt { transform-box: view-box; transform-origin: 55px 36px; }
 .intro-mark .st, .intro-mark .fr { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .intro-name { font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .28em; color: var(--text); opacity: 0; }
 .intro .site-header .brand-mark { opacity: 0; }
