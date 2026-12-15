@@ -18,8 +18,12 @@ Special tags inside bodies:
                                           until the file exists in /images
 """
 import html
+import math
 import os
 import re
+from datetime import date
+from email.utils import format_datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,14 +132,26 @@ def cover_url(p, prefix):
     return ""
 
 
+# Set by build() once articles are loaded: the Writing link shows only when
+# at least one article is published.
+HAS_WRITING = False
+# PREVIEW=1 python3 src/build.py also builds articles marked draft: true
+PREVIEW = os.environ.get("PREVIEW") == "1"
+BASE_URL = "https://adriannovell.com/"
+# Nav items hidden on small screens
+MOBILE_HIDDEN = {"method": ' class="nav-minor"', "consulting": ' class="nav-minor"'}
+
+
 def nav(prefix, active=""):
     items = [("Work", f"{prefix}index.html#work", "work"),
-             ("Method", f"{prefix}method.html", "method"),
-             ("Talks & writing", f"{prefix}talks.html", "talks"),
+             ("Method", f"{prefix}method.html", "method")]
+    if HAS_WRITING:
+        items.append(("Writing", f"{prefix}writing.html", "writing"))
+    items += [("Talks" if HAS_WRITING else "Talks & writing", f"{prefix}talks.html", "talks"),
              ("Consulting", f"{prefix}consulting.html", "consulting"),
              ("Contact", f"{prefix}index.html#contact", "contact")]
     lis = "".join(
-        f'<li><a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a></li>'
+        f'<li{MOBILE_HIDDEN.get(k, "")}><a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a></li>'
         for t, h, k in items)
     return f'''<header class="site-header">
   <a class="brand" href="{prefix}index.html"><span class="brand-mark">AN</span><span class="brand-name">Adrian Novell</span></a>
@@ -175,7 +191,7 @@ def page(title, body, prefix="", active="", desc="", cls=""):
 <link rel="icon" href="{prefix}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="{prefix}favicon.png?v=2">
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css">{chr(10) + '<link rel="alternate" type="application/rss+xml" title="Adrian Novell · Writing" href="' + prefix + 'feed.xml">' if HAS_WRITING else ''}
 <script src="{prefix}assets/site.js" defer></script>
 </head>
 <body class="{cls}">
@@ -201,7 +217,92 @@ def card(p, prefix):
 </a>'''
 
 
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def reading_time(body):
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    return max(1, math.ceil(words / 230))
+
+
+def build_writing():
+    """Articles in src/content/writing -> writing.html, writing/<slug>.html, feed.xml.
+
+    Front matter: title, summary, date (YYYY-MM-DD), cover (optional), draft (true|false).
+    Drafts are skipped unless PREVIEW=1.
+    """
+    global HAS_WRITING
+    src = CONTENT / "writing"
+    posts = [parse(f) for f in sorted(src.glob("*.html"))] if src.is_dir() else []
+    posts = [p for p in posts if PREVIEW or p.get("draft", "false").lower() != "true"]
+    posts.sort(key=lambda p: p.get("date", ""), reverse=True)
+    HAS_WRITING = bool(posts)
+    out = ROOT / "writing"
+    # Remove pages of articles that are no longer published (e.g. back to draft)
+    if out.is_dir():
+        keep = {f"{p['slug']}.html" for p in posts}
+        for f in out.glob("*.html"):
+            if f.name not in keep:
+                f.unlink()
+    if not posts:
+        for f in (ROOT / "writing.html", ROOT / "feed.xml"):
+            if f.exists():
+                f.unlink()
+        return posts
+    out.mkdir(exist_ok=True)
+    for p in posts:
+        draft_note = ('<p class="label draft-flag">Draft · not published</p>'
+                      if p.get("draft", "").lower() == "true" else "")
+        meta = f'{nice_date(p["date"])} · {reading_time(p["body"])} min read'
+        body = f'''<article class="doc post">
+  <header class="wrap doc-hero">{draft_note}<a class="back label" href="../writing.html">← All writing</a>
+  <h1>{html.escape(p["title"])}</h1><p class="lede">{html.escape(p.get("summary", ""))}</p>
+  <p class="label post-meta">{meta}</p></header>
+  <div class="wrap"><div class="prose">{expand(p["body"], "../")}
+  <aside class="post-end">
+    <p class="label">Enjoyed this?</p>
+    <p>I write about game feel, systems and design process. <a href="../index.html#newsletter">Get the next one by email</a>, or find me on <a href="https://www.linkedin.com/in/adrian-novell/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </aside></div></div>
+</article>'''
+        (out / f"{p['slug']}.html").write_text(
+            page(p["title"], body, "../", "writing", p.get("summary", "")), encoding="utf-8")
+
+    items = "".join(
+        f'''<li><a href="writing/{p["slug"]}.html"><span><strong>{html.escape(p["title"])}</strong>
+<span class="post-summary">{html.escape(p.get("summary", ""))}</span></span>
+<span class="label">{nice_date(p["date"])}</span></a></li>''' for p in posts)
+    body = f'''<article class="doc">
+  <header class="wrap doc-hero"><p class="label">Writing</p>
+  <h1>Notes on game feel and design</h1>
+  <p class="lede">Longer breakdowns of features I shipped, the methods behind them, and what I learned along the way.</p></header>
+  <div class="wrap"><ul class="list-links post-list">{items}</ul>
+  <p class="post-feed label"><a href="feed.xml">RSS feed</a> · <a href="index.html#newsletter">Newsletter</a></p></div>
+</article>'''
+    (ROOT / "writing.html").write_text(
+        page("Writing", body, "", "writing",
+             "Articles by game designer Adrian Novell on game feel, systems design and design process."),
+        encoding="utf-8")
+
+    def rfc822(iso):
+        d = date.fromisoformat(iso)
+        return format_datetime(datetime(d.year, d.month, d.day, 16, 0, tzinfo=timezone.utc))
+    entries = "".join(
+        f'''<item><title>{html.escape(p["title"])}</title><link>{BASE_URL}writing/{p["slug"]}.html</link>
+<guid>{BASE_URL}writing/{p["slug"]}.html</guid><pubDate>{rfc822(p["date"])}</pubDate>
+<description>{html.escape(p.get("summary", ""))}</description></item>
+''' for p in posts)
+    (ROOT / "feed.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Adrian Novell · Writing</title><link>{BASE_URL}writing.html</link>
+<description>Game feel, systems and design process.</description><language>en</language>
+{entries}</channel></rss>
+''', encoding="utf-8")
+    return posts
+
+
 def build():
+    posts = build_writing()
     projects = sorted((parse(f) for f in (CONTENT / "work").glob("*.html")),
                       key=lambda p: int(p.get("order", 99)))
     pages = {f.stem: parse(f) for f in CONTENT.glob("*.html")}
@@ -311,7 +412,7 @@ def build():
     missing = sorted(set(re.findall(r'<code>(images/[^<]+)</code>',
                                     "".join(f.read_text() for f in ROOT.glob("**/*.html")
                                             if "src" not in f.parts))))
-    print(f"Built {len(projects)} projects + 4 pages. Images still to add: {len(missing)}")
+    print(f"Built {len(projects)} projects, {len(posts)} articles + 4 pages. Images still to add: {len(missing)}")
 
 
 if __name__ == "__main__":
