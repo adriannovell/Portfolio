@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong but slow: designing a shot that breaks the rules · Adrian Novell</title>
+<meta name="claude:search" content="A dark, cinematic portfolio website for a game designer, with a large name headline, project case-study cards and pages for a design method, talks and consulting. Similar to a studio or creative portfolio site.">
+<meta name="description" content="How we balanced Power Shot in FIFA 23: a huge reward, paid for with skill and game reading instead of lower numbers.">
+<meta property="og:title" content="Strong but slow: designing a shot that breaks the rules · Adrian Novell">
+<meta property="og:description" content="How we balanced Power Shot in FIFA 23: a huge reward, paid for with skill and game reading instead of lower numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Adrian Novell · Writing" href="../feed.xml">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-mark">AN</span><span class="brand-name">Adrian Novell</span></a>
+  <nav aria-label="Main"><ul><li><a href="../index.html#work">Work</a></li><li class="nav-minor"><a href="../method.html">Method</a></li><li><a href="../writing.html" aria-current=page>Writing</a></li><li><a href="../talks.html">Talks</a></li><li class="nav-minor"><a href="../consulting.html">Consulting</a></li><li><a href="../index.html#contact">Contact</a></li></ul></nav>
+</header>
+<main id="main">
+<article class="doc post">
+  <header class="wrap doc-hero"><a class="back label" href="../writing.html">← All writing</a>
+  <h1>Strong but slow: designing a shot that breaks the rules</h1><p class="lede">How we balanced Power Shot in FIFA 23: a huge reward, paid for with skill and game reading instead of lower numbers.</p>
+  <p class="label post-meta">December 15, 2026 · 5 min read</p></header>
+  <div class="wrap"><div class="prose"><p>Scoring from thirty yards is one of the best feelings in real football. It's rare, it's loud, and everyone remembers it. In a football game, that's a problem. If long shots go in too often, they stop being special, and defending turns into a lottery. If they never go in, players stop trying, and the game loses one of its best moments.</p>
+<p>For FIFA 23 I designed Power Shot, a shot built around that moment. This is how we balanced it, and the lesson I took from it: the best way to balance a powerful mechanic is often not to make it weaker, but to make it <em>cost</em> the right things.</p>
+<figure class="media yt" data-yt="_zXkNOo-yPA" data-start=""><button class="yt-play" aria-label="Play video: Power Shots in action"><img src="https://i.ytimg.com/vi/_zXkNOo-yPA/hqdefault.jpg" alt="" loading="lazy"><span class="yt-icon" aria-hidden="true"></span></button><figcaption>Power Shots in action</figcaption></figure>
+<h2>The problem: everything else was assisted</h2>
+<p>Shooting in FIFA was heavily assisted. You point roughly at the goal, press a button, and the game helps with direction, height and timing. That's the right call for most shots. It keeps the game readable for millions of players with very different skill levels.</p>
+<p>But assistance is also what makes long-range goals feel cheap when they work. If the game did most of the work, the goal isn't really yours. I wanted a shot where, when it went in, the player knew they had earned it.</p>
+<h2>Start with the reward</h2>
+<p>The usual instinct with a powerful feature is to start by limiting it. I did the opposite: decide how good it should feel first, then work out what it should cost.</p>
+<p>Power Shot had to be super powerful. The ball speeds and trajectories I wanted were beyond what our shooting could produce, which meant rethinking parts of our physics systems. That was an expensive ask, and it only made sense because the reward was the whole point of the feature. A shy version of Power Shot would have been easier to build and much easier to forget.</p>
+<h2>Pay with skill, not with numbers</h2>
+<p>If the reward is huge, something has to pay for it. You can pay with numbers: lower accuracy, more random error, a cooldown. Those work, but they make the feature feel worse every time you use it. I wanted the costs to be things the player <em>does</em>, so that using Power Shot well would feel like mastery rather than luck.</p>
+<p>We settled on two costs.</p>
+<p><strong>Motor skill.</strong> Aiming is almost manual. In a game where every other shot helps you, Power Shot mostly doesn't. If you miss, it's because you aimed badly, and you know it.</p>
+<p><strong>Football IQ.</strong> The shot takes a long time to wind up. You can't fire it under pressure or in a crowded box. You have to read the game, find space, and choose the moment. That turns Power Shot into a decision, not just an input.</p>
+<p>Both costs are fair in the way players care about most: when it fails, it's on you.</p>
+<h2>A shared language: frame data</h2>
+<p>To tune a slow shot, we needed a precise way to talk about "slow". We borrowed the vocabulary of fighting games and framed it as frame data: startup (the wind-up), active (the strike) and recovery (getting back to normal play).</p>
+<p>That framing gave us one simple balance knob: strong but slow. If Power Shot was too effective, we didn't have to make it weaker. We could make it slower to start, which keeps the payoff intact and raises the bar for using it.</p>
+<p>It also turned out to be useful well beyond this one feature. Other areas of the game adopted the same framing, because it gave designers, animators and engineers one shared way to talk about timing.</p>
+<h2>From pitch to launch</h2>
+<p>The design work was only part of the job. Roughly in order:</p>
+<ol>
+<li>I wrote a high-concept document and pitched the idea to designers and executives.</li>
+<li>I wrote the feature brief: technical specs, plus dozens of real-life reference clips for engineers and animators.</li>
+<li>We co-designed and co-directed a motion-capture session. We went theatrical and over the top on purpose, so the animations matched the trajectories we wanted in the game.</li>
+<li>We prioritized prototype work and coordinated the technical plan with locomotion and other base systems.</li>
+</ol>
+<figure class="media"><img src="../images/fifa-23/mocap.jpg" alt="A public Capture Lab image (I can&#x27;t share internal ones)" loading="lazy"><figcaption>A public Capture Lab image (I can't share internal ones)</figcaption></figure>
+<h2>Micro and macro balance</h2>
+<p>We balanced Power Shot at two levels.</p>
+<p><strong>Micro balance</strong> is the feel of the shot itself. I asked for tunable graphs for every relevant parameter: ball speed against player attributes, spin, aim assist, time to contact, error distribution and more. That let designers adjust the curve of a value instead of a single number, so a great striker and an average one could feel different without separate rules.</p>
+<figure class="media"><img src="../images/fifa-23/tuning-graphs.jpg" alt="Tuning graphs for micro balance" loading="lazy"><figcaption>Tuning graphs for micro balance</figcaption></figure>
+<p><strong>Macro balance</strong> is how the shot changes the rest of the match. A shot this strong affects goalkeepers, defensive positioning and how teams protect space outside the box. We ran regular playtests and design reviews with the Goalkeeping, Positioning and Defending designers, so Power Shot didn't quietly break their work.</p>
+<h2>Selling the moment</h2>
+<p>Power Shot also needed to <em>feel</em> special, not just be strong. The simplest tool turned out to be the camera: a slight zoom-in during the wind-up. It sells the power, and it tells both players that something big is about to happen. The defender sees it too, which gives them a chance to react.</p>
+<figure class="media"><video autoplay muted loop playsinline src="../images/fifa-23/camera-zoom.mp4"></video><figcaption>The camera zoom-in that sells the power</figcaption></figure>
+<h2>The surprise</h2>
+<p>We expected the manual aiming to be the hardest part for players. It wasn't.</p>
+<p>Because the shot takes so long to wind up, players had an extra second to adjust their aim, and that made aiming much easier than we predicted. The cost we designed as "football IQ" was quietly making the "motor skill" cost more forgiving.</p>
+<p>That was a happy accident, and we used the lesson elsewhere in the game: time to react can matter more than precision of input.</p>
+<h2>What I'd tell another designer</h2>
+<ul>
+<li><strong>Decide the reward first.</strong> Balance is easier to argue about once everyone agrees on how good the feature should feel.</li>
+<li><strong>Make the cost something the player does.</strong> Skill and decisions feel fair. Hidden randomness and nerfed numbers don't.</li>
+<li><strong>Find one knob.</strong> "Strong but slow" gave us a single direction to tune in without eroding the payoff.</li>
+<li><strong>Give the team a shared language.</strong> Frame data outlived the feature that introduced it.</li>
+</ul>
+<p>None of this was a solo effort. Power Shot exists because of the engineers, animators, mocap team, QA, and the other gameplay designers who pushed it, tested it and often made it better than what I pitched.</p>
+
+  <aside class="post-end">
+    <p class="label">Enjoyed this?</p>
+    <p>I write about game feel, systems and design process. <a href="../index.html#newsletter">Get the next one by email</a>, or find me on <a href="https://www.linkedin.com/in/adrian-novell/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </aside></div></div>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-row">
+    <p class="footer-line">Let's make something together <span aria-hidden="true">·</span> <a href="mailto:adriannovell@gmail.com">adriannovell@gmail.com</a></p>
+    <ul class="social"><li><a href="https://www.linkedin.com/in/adrian-novell/" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://bsky.app/profile/adriannovell.bsky.social" rel="me noopener" target="_blank">Bluesky</a></li><li><a href="https://www.youtube.com/channel/UCnQyaKlDxxJTuFzQGo76Ifw" rel="me noopener" target="_blank">YouTube</a></li><li><a href="https://adriannovell.itch.io/" rel="me noopener" target="_blank">itch.io</a></li><li><a href="https://drive.google.com/file/d/1Pd7gg1gN4USYxisUgMlg7u_4ADFhZ-rV/view" target="_blank" rel="noopener">Resume (PDF)</a></li></ul>
+    <p class="fine">© 2026 Adrian Novell · Vancouver</p>
+  </div>
+</footer>
+</body>
+</html>
