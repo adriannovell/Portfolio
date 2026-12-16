@@ -189,7 +189,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .case-hero-text { position: relative; width: 100%; }
 .case-hero h1, .doc-hero h1 {
   margin: 16px 0 14px; font-weight: 900; font-stretch: 120%; text-transform: uppercase;
-  font-size: clamp(40px, 7vw, 104px); line-height: .92; letter-spacing: -.03em; max-width: 14ch;
+  font-size: clamp(32px, 4.2vw, 56px); line-height: 1; letter-spacing: -.02em; max-width: 20ch;
 }
 .lede { font-size: clamp(18px, 2vw, 22px); max-width: 680px; color: var(--text); margin: 0; }
 .back { text-decoration: none; }
@@ -375,4 +375,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .post-end { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
 .post-end p { margin: 6px 0; }
 @media (max-width: 640px) { .post-list a { flex-direction: column; gap: 6px; } }
-.post .doc-hero h1 { font-size: clamp(36px, 5.5vw, 72px); line-height: 1.02; }
